@@ -1,0 +1,26 @@
+# GreenCorridor - Python dependencies of the ACTIVE code (main.py)
+# Python 3.9 - 3.12 (TensorFlow does not support newer Python yet)
+#
+#   pip install -r requirements.txt
+
+# --- detection (video) ---
+opencv-python
+ultralytics          # YOLOv8 (installs torch)
+numpy
+
+# --- detection (audio: YAMNet siren, one timeline per stream) ---
+tensorflow
+tensorflow-hub
+imageio-ffmpeg       # bundled ffmpeg to read each video's soundtrack
+setuptools<81        # tensorflow-hub still imports pkg_resources
+
+# --- ESP32 link ---
+pyserial
+
+# --- optional: upload dashboard ---
+streamlit
+
+# --- tests ---
+pytest
+
+# NOT required any more: traci / SUMO (scrapped), librosa (unused)

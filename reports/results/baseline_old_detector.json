@@ -1,0 +1,47 @@
+[
+  {
+    "video": "input/north.mp4",
+    "ambulance_present": true,
+    "frames": 574,
+    "frames_flagged": 130,
+    "longest_consecutive_run": 15,
+    "would_confirm_3_frames": true,
+    "first_confirm_s": 0.78
+  },
+  {
+    "video": "input/WhatsApp Video 2026-08-05 at 11.04.39 AM.mp4",
+    "ambulance_present": true,
+    "frames": 240,
+    "frames_flagged": 3,
+    "longest_consecutive_run": 1,
+    "would_confirm_3_frames": false,
+    "first_confirm_s": null
+  },
+  {
+    "video": "input/east.mp4",
+    "ambulance_present": false,
+    "frames": 1004,
+    "frames_flagged": 24,
+    "longest_consecutive_run": 15,
+    "would_confirm_3_frames": true,
+    "first_confirm_s": 2.5
+  },
+  {
+    "video": "input/south.mp4",
+    "ambulance_present": false,
+    "frames": 991,
+    "frames_flagged": 0,
+    "longest_consecutive_run": 0,
+    "would_confirm_3_frames": false,
+    "first_confirm_s": null
+  },
+  {
+    "video": "input/west.mp4",
+    "ambulance_present": false,
+    "frames": 433,
+    "frames_flagged": 0,
+    "longest_consecutive_run": 0,
+    "would_confirm_3_frames": false,
+    "first_confirm_s": null
+  }
+]

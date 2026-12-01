@@ -1,0 +1,27 @@
+
+# Python cache and environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Dataset files
+datasets/
+Indian emergency vehicles*/
+*.zip
+
+# Generated outputs
+runs/
+output/
+
+# Backups
+archive/
+backup_before_new_model/
+
+# Model cache
+models/tfhub_cache/
+
+# Editor settings
+.vscode/
+.idea/

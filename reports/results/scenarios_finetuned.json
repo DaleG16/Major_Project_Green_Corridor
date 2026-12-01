@@ -1,0 +1,398 @@
+{
+  "config": {
+    "CONFIDENCE_THRESHOLD": 0.7,
+    "REQUIRED_FRAMES": 3,
+    "INFERENCE_FPS": 5.0,
+    "audio": false
+  },
+  "direction_tests": [
+    {
+      "ambulance_video": "night",
+      "expected": "NORTH",
+      "detected": "NORTH",
+      "false_directions": [],
+      "confirm_time_s": 3.2,
+      "confidence": 0.96,
+      "yolo_class": "ambulance",
+      "emergency_commands_sent": 1,
+      "frames_confirming_after_latch": 12,
+      "result": "Correct"
+    },
+    {
+      "ambulance_video": "night",
+      "expected": "SOUTH",
+      "detected": "SOUTH",
+      "false_directions": [],
+      "confirm_time_s": 3.2,
+      "confidence": 0.96,
+      "yolo_class": "ambulance",
+      "emergency_commands_sent": 1,
+      "frames_confirming_after_latch": 12,
+      "result": "Correct"
+    },
+    {
+      "ambulance_video": "night",
+      "expected": "EAST",
+      "detected": "EAST",
+      "false_directions": [],
+      "confirm_time_s": 3.2,
+      "confidence": 0.96,
+      "yolo_class": "ambulance",
+      "emergency_commands_sent": 1,
+      "frames_confirming_after_latch": 12,
+      "result": "Correct"
+    },
+    {
+      "ambulance_video": "night",
+      "expected": "WEST",
+      "detected": "WEST",
+      "false_directions": [],
+      "confirm_time_s": 3.2,
+      "confidence": 0.96,
+      "yolo_class": "ambulance",
+      "emergency_commands_sent": 1,
+      "frames_confirming_after_latch": 12,
+      "result": "Correct"
+    },
+    {
+      "ambulance_video": "day",
+      "expected": "NORTH",
+      "detected": "NORTH",
+      "false_directions": [],
+      "confirm_time_s": 1.0,
+      "confidence": 0.906,
+      "yolo_class": "car",
+      "emergency_commands_sent": 1,
+      "frames_confirming_after_latch": 44,
+      "result": "Correct"
+    },
+    {
+      "ambulance_video": "day",
+      "expected": "SOUTH",
+      "detected": "SOUTH",
+      "false_directions": [],
+      "confirm_time_s": 1.0,
+      "confidence": 0.906,
+      "yolo_class": "car",
+      "emergency_commands_sent": 1,
+      "frames_confirming_after_latch": 44,
+      "result": "Correct"
+    },
+    {
+      "ambulance_video": "day",
+      "expected": "EAST",
+      "detected": "EAST",
+      "false_directions": [],
+      "confirm_time_s": 1.0,
+      "confidence": 0.906,
+      "yolo_class": "car",
+      "emergency_commands_sent": 1,
+      "frames_confirming_after_latch": 44,
+      "result": "Correct"
+    },
+    {
+      "ambulance_video": "day",
+      "expected": "WEST",
+      "detected": "WEST",
+      "false_directions": [],
+      "confirm_time_s": 1.0,
+      "confidence": 0.906,
+      "yolo_class": "car",
+      "emergency_commands_sent": 1,
+      "frames_confirming_after_latch": 44,
+      "result": "Correct"
+    }
+  ],
+  "no_ambulance": {
+    "streams": {
+      "NORTH": "input/south.mp4",
+      "SOUTH": "input/east.mp4",
+      "EAST": "input/west.mp4",
+      "WEST": "input/south.mp4"
+    },
+    "confirmed": [],
+    "commands": []
+  },
+  "two_ambulances": {
+    "streams": {
+      "NORTH": "input/test_scenarios/ambulance_long_then_clear.mp4",
+      "SOUTH": "input/south.mp4",
+      "EAST": "input/east.mp4",
+      "WEST": "input/WhatsApp Video 2026-08-05 at 11.04.39 AM.mp4"
+    },
+    "confirmation_order": [
+      "WEST",
+      "NORTH"
+    ],
+    "first_confirmation": {
+      "WEST": {
+        "direction": "WEST",
+        "t": 1.0,
+        "confidence": 0.906,
+        "yolo_class": "car",
+        "track": 5
+      },
+      "NORTH": {
+        "direction": "NORTH",
+        "t": 3.2,
+        "confidence": 0.96,
+        "yolo_class": "ambulance",
+        "track": 3
+      }
+    },
+    "commands": [
+      "EMERGENCY|AMBULANCE|WEST|0.91",
+      "EMERGENCY|AMBULANCE|NORTH|0.96",
+      "EMERGENCY|AMBULANCE|NORTH|0.96"
+    ],
+    "served_order": [
+      "WEST",
+      "NORTH"
+    ],
+    "events": [
+      {
+        "direction": "WEST",
+        "confirmed_at": 1.0,
+        "green_started_at": 15.2,
+        "cleared_at": 18.4,
+        "reason": "CLEARED"
+      },
+      {
+        "direction": "NORTH",
+        "confirmed_at": 3.2,
+        "green_started_at": 32.6,
+        "cleared_at": 35.6,
+        "reason": "CLEARED"
+      }
+    ]
+  },
+  "clearance": {
+    "streams": {
+      "NORTH": "input/test_scenarios/ambulance_long_then_clear.mp4",
+      "SOUTH": "input/south.mp4",
+      "EAST": "input/east.mp4",
+      "WEST": "input/west.mp4"
+    },
+    "ambulance_visible_in_clip_s": [
+      0.0,
+      23.0
+    ],
+    "events": [
+      {
+        "direction": "NORTH",
+        "confirmed_at": 3.2,
+        "green_started_at": 17.4,
+        "cleared_at": 20.8,
+        "reason": "CLEARED"
+      }
+    ],
+    "absence_timeline": [
+      {
+        "t": 17.6,
+        "ambulance_seen": false
+      }
+    ]
+  },
+  "robustness": [
+    {
+      "perturbation": "blur",
+      "video": "night_ambulance",
+      "ambulance_present": true,
+      "confirmed": true,
+      "confirm_time_s": 3.4,
+      "correct": true
+    },
+    {
+      "perturbation": "blur",
+      "video": "day_ambulance",
+      "ambulance_present": true,
+      "confirmed": true,
+      "confirm_time_s": 1.38,
+      "correct": true
+    },
+    {
+      "perturbation": "blur",
+      "video": "south_normal",
+      "ambulance_present": false,
+      "confirmed": false,
+      "confirm_time_s": null,
+      "correct": true
+    },
+    {
+      "perturbation": "blur",
+      "video": "east_normal_red_cars",
+      "ambulance_present": false,
+      "confirmed": false,
+      "confirm_time_s": null,
+      "correct": true
+    },
+    {
+      "perturbation": "blur",
+      "video": "west_normal_red_suv",
+      "ambulance_present": false,
+      "confirmed": false,
+      "confirm_time_s": null,
+      "correct": true
+    },
+    {
+      "perturbation": "distant",
+      "video": "night_ambulance",
+      "ambulance_present": true,
+      "confirmed": true,
+      "confirm_time_s": 3.2,
+      "correct": true
+    },
+    {
+      "perturbation": "distant",
+      "video": "day_ambulance",
+      "ambulance_present": true,
+      "confirmed": true,
+      "confirm_time_s": 1.17,
+      "correct": true
+    },
+    {
+      "perturbation": "distant",
+      "video": "south_normal",
+      "ambulance_present": false,
+      "confirmed": false,
+      "confirm_time_s": null,
+      "correct": true
+    },
+    {
+      "perturbation": "distant",
+      "video": "east_normal_red_cars",
+      "ambulance_present": false,
+      "confirmed": false,
+      "confirm_time_s": null,
+      "correct": true
+    },
+    {
+      "perturbation": "distant",
+      "video": "west_normal_red_suv",
+      "ambulance_present": false,
+      "confirmed": false,
+      "confirm_time_s": null,
+      "correct": true
+    },
+    {
+      "perturbation": "occluder",
+      "video": "night_ambulance",
+      "ambulance_present": true,
+      "confirmed": true,
+      "confirm_time_s": 3.6,
+      "correct": true
+    },
+    {
+      "perturbation": "occluder",
+      "video": "day_ambulance",
+      "ambulance_present": true,
+      "confirmed": true,
+      "confirm_time_s": 1.0,
+      "correct": true
+    },
+    {
+      "perturbation": "occluder",
+      "video": "south_normal",
+      "ambulance_present": false,
+      "confirmed": false,
+      "confirm_time_s": null,
+      "correct": true
+    },
+    {
+      "perturbation": "occluder",
+      "video": "east_normal_red_cars",
+      "ambulance_present": false,
+      "confirmed": false,
+      "confirm_time_s": null,
+      "correct": true
+    },
+    {
+      "perturbation": "occluder",
+      "video": "west_normal_red_suv",
+      "ambulance_present": false,
+      "confirmed": false,
+      "confirm_time_s": null,
+      "correct": true
+    },
+    {
+      "perturbation": "drop",
+      "video": "night_ambulance",
+      "ambulance_present": true,
+      "confirmed": true,
+      "confirm_time_s": 3.6,
+      "correct": true
+    },
+    {
+      "perturbation": "drop",
+      "video": "day_ambulance",
+      "ambulance_present": true,
+      "confirmed": true,
+      "confirm_time_s": 1.17,
+      "correct": true
+    },
+    {
+      "perturbation": "drop",
+      "video": "south_normal",
+      "ambulance_present": false,
+      "confirmed": false,
+      "confirm_time_s": null,
+      "correct": true
+    },
+    {
+      "perturbation": "drop",
+      "video": "east_normal_red_cars",
+      "ambulance_present": false,
+      "confirmed": false,
+      "confirm_time_s": null,
+      "correct": true
+    },
+    {
+      "perturbation": "drop",
+      "video": "west_normal_red_suv",
+      "ambulance_present": false,
+      "confirmed": false,
+      "confirm_time_s": null,
+      "correct": true
+    },
+    {
+      "perturbation": "dark",
+      "video": "night_ambulance",
+      "ambulance_present": true,
+      "confirmed": false,
+      "confirm_time_s": null,
+      "correct": false
+    },
+    {
+      "perturbation": "dark",
+      "video": "day_ambulance",
+      "ambulance_present": true,
+      "confirmed": false,
+      "confirm_time_s": null,
+      "correct": false
+    },
+    {
+      "perturbation": "dark",
+      "video": "south_normal",
+      "ambulance_present": false,
+      "confirmed": false,
+      "confirm_time_s": null,
+      "correct": true
+    },
+    {
+      "perturbation": "dark",
+      "video": "east_normal_red_cars",
+      "ambulance_present": false,
+      "confirmed": false,
+      "confirm_time_s": null,
+      "correct": true
+    },
+    {
+      "perturbation": "dark",
+      "video": "west_normal_red_suv",
+      "ambulance_present": false,
+      "confirmed": false,
+      "confirm_time_s": null,
+      "correct": true
+    }
+  ]
+}

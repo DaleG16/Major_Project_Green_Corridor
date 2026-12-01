@@ -1,0 +1,19 @@
+{
+  "port": "/dev/pts/0",
+  "pings": 200,
+  "lost": 0,
+  "rtt_ms_mean": 0.028,
+  "rtt_ms_median": 0.023,
+  "rtt_ms_p95": 0.034,
+  "rtt_ms_max": 0.761,
+  "malformed_replies": {
+    "HELLO": "ERR|UNKNOWN_COMMAND|HELLO",
+    "EMERGENCY|AMBULANCE|NORTHEAST|0.9": "ERR|BAD_DIRECTION|NORTHEAST",
+    "EMERGENCY|AMBULANCE|NORTH|7": "ERR|BAD_CONFIDENCE|7",
+    "EMERGENCY|CAR|NORTH|0.9": "ERR|BAD_EVENT|CAR",
+    "CLEAR|AMBULANCE": "ERR|BAD_FORMAT|CMD|AMBULANCE|DIR",
+    "|||": "ERR|UNKNOWN_COMMAND|",
+    "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX": "ERR|TOO_LONG|line discarded"
+  },
+  "alive_after_malformed": true
+}

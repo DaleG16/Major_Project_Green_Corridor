@@ -1,0 +1,50 @@
+{
+  "wrong_port": {
+    "connected": false,
+    "send_delivered": false,
+    "raised": false
+  },
+  "unplugged_mid_run": {
+    "before": {
+      "connected": true,
+      "pong": true
+    },
+    "raised": false,
+    "connected_after": false,
+    "deliveries": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "reconnect": {
+    "connected": true,
+    "pong": true
+  },
+  "log": [
+    "[SERIAL] cannot open /dev/does-not-exist: [Errno 2] could not open port /dev/does-not-exist: [Errno 2] No such file or directory: '/dev/does-not-exist' -> DRY-RUN",
+    "[SERIAL] cannot open /dev/does-not-exist: [Errno 2] could not open port /dev/does-not-exist: [Errno 2] No such file or directory: '/dev/does-not-exist' -> DRY-RUN",
+    "[SERIAL] (dry-run) EMERGENCY|AMBULANCE|EAST|0.90",
+    "[SERIAL] connected to ESP32 on /dev/pts/0 @ 115200",
+    "[SERIAL] -> PING",
+    "[SERIAL] link lost (write error: write failed: [Errno 5] Input/output error) -> DRY-RUN, will retry",
+    "[SERIAL] (not delivered) EMERGENCY|AMBULANCE|NORTH|0.90",
+    "[SERIAL] cannot open /dev/pts/0: [Errno 2] could not open port /dev/pts/0: [Errno 2] No such file or directory: '/dev/pts/0' -> DRY-RUN",
+    "[SERIAL] cannot open /dev/pts/0: [Errno 2] could not open port /dev/pts/0: [Errno 2] No such file or directory: '/dev/pts/0' -> DRY-RUN",
+    "[SERIAL] (dry-run) EMERGENCY|AMBULANCE|NORTH|0.90",
+    "[SERIAL] cannot open /dev/pts/0: [Errno 2] could not open port /dev/pts/0: [Errno 2] No such file or directory: '/dev/pts/0' -> DRY-RUN",
+    "[SERIAL] cannot open /dev/pts/0: [Errno 2] could not open port /dev/pts/0: [Errno 2] No such file or directory: '/dev/pts/0' -> DRY-RUN",
+    "[SERIAL] (dry-run) EMERGENCY|AMBULANCE|NORTH|0.90",
+    "[SERIAL] cannot open /dev/pts/0: [Errno 2] could not open port /dev/pts/0: [Errno 2] No such file or directory: '/dev/pts/0' -> DRY-RUN",
+    "[SERIAL] cannot open /dev/pts/0: [Errno 2] could not open port /dev/pts/0: [Errno 2] No such file or directory: '/dev/pts/0' -> DRY-RUN",
+    "[SERIAL] (dry-run) EMERGENCY|AMBULANCE|NORTH|0.90",
+    "[SERIAL] cannot open /dev/pts/0: [Errno 2] could not open port /dev/pts/0: [Errno 2] No such file or directory: '/dev/pts/0' -> DRY-RUN",
+    "[SERIAL] cannot open /dev/pts/0: [Errno 2] could not open port /dev/pts/0: [Errno 2] No such file or directory: '/dev/pts/0' -> DRY-RUN",
+    "[SERIAL] (dry-run) EMERGENCY|AMBULANCE|NORTH|0.90",
+    "[SERIAL] cannot open /dev/pts/0: [Errno 2] could not open port /dev/pts/0: [Errno 2] No such file or directory: '/dev/pts/0' -> DRY-RUN",
+    "[SERIAL] connected to ESP32 on /dev/pts/0 @ 115200",
+    "[SERIAL] -> PING"
+  ]
+}

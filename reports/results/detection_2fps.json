@@ -1,0 +1,95 @@
+{
+  "results": [
+    {
+      "video": "input/north.mp4",
+      "ground_truth_ambulance": true,
+      "audio_used": false,
+      "frames_analysed": 23,
+      "frames_with_beacon_evidence": 16,
+      "max_emergency_confidence": 0.929,
+      "confirmed": true,
+      "distinct_confirmed_tracks": 1,
+      "first_confirmation_time_s": 8.0,
+      "confirmed_confidence": 0.847,
+      "confirmed_yolo_class": "car",
+      "processing_seconds": 4.9,
+      "seconds_per_analysed_frame": 0.213
+    },
+    {
+      "video": "input/WhatsApp Video 2026-08-05 at 11.04.39 AM.mp4",
+      "ground_truth_ambulance": true,
+      "audio_used": false,
+      "frames_analysed": 20,
+      "frames_with_beacon_evidence": 18,
+      "max_emergency_confidence": 0.874,
+      "confirmed": true,
+      "distinct_confirmed_tracks": 1,
+      "first_confirmation_time_s": 2.0,
+      "confirmed_confidence": 0.793,
+      "confirmed_yolo_class": "truck",
+      "processing_seconds": 2.59,
+      "seconds_per_analysed_frame": 0.13
+    },
+    {
+      "video": "input/east.mp4",
+      "ground_truth_ambulance": false,
+      "audio_used": false,
+      "frames_analysed": 41,
+      "frames_with_beacon_evidence": 0,
+      "max_emergency_confidence": 0.0,
+      "confirmed": false,
+      "distinct_confirmed_tracks": 0,
+      "first_confirmation_time_s": null,
+      "confirmed_confidence": null,
+      "confirmed_yolo_class": null,
+      "processing_seconds": 4.65,
+      "seconds_per_analysed_frame": 0.114
+    },
+    {
+      "video": "input/south.mp4",
+      "ground_truth_ambulance": false,
+      "audio_used": false,
+      "frames_analysed": 34,
+      "frames_with_beacon_evidence": 0,
+      "max_emergency_confidence": 0.0,
+      "confirmed": false,
+      "distinct_confirmed_tracks": 0,
+      "first_confirmation_time_s": null,
+      "confirmed_confidence": null,
+      "confirmed_yolo_class": null,
+      "processing_seconds": 3.96,
+      "seconds_per_analysed_frame": 0.116
+    },
+    {
+      "video": "input/west.mp4",
+      "ground_truth_ambulance": false,
+      "audio_used": false,
+      "frames_analysed": 37,
+      "frames_with_beacon_evidence": 0,
+      "max_emergency_confidence": 0.0,
+      "confirmed": false,
+      "distinct_confirmed_tracks": 0,
+      "first_confirmation_time_s": null,
+      "confirmed_confidence": null,
+      "confirmed_yolo_class": null,
+      "processing_seconds": 5.56,
+      "seconds_per_analysed_frame": 0.15
+    }
+  ],
+  "summary": {
+    "TP": 2,
+    "FP": 0,
+    "FN": 0,
+    "TN": 3,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "videos": 5
+  },
+  "config": {
+    "CONFIDENCE_THRESHOLD": 0.7,
+    "REQUIRED_FRAMES": 3,
+    "INFERENCE_FPS": 2.0,
+    "audio": false
+  }
+}

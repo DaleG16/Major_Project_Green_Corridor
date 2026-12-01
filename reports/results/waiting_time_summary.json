@@ -1,0 +1,41 @@
+[
+  {
+    "detection_latency_s": 1.0,
+    "arrivals_on_red": 364,
+    "arrivals_total": 464,
+    "static_mean_s": 46.0,
+    "static_median_s": 46.0,
+    "static_max_s": 91.0,
+    "gc_mean_s": 14.0,
+    "gc_median_s": 15.0,
+    "gc_max_s": 15.0,
+    "gc_slower_cases": 56,
+    "gc_slower_max_extra_s": 13.0
+  },
+  {
+    "detection_latency_s": 2.0,
+    "arrivals_on_red": 364,
+    "arrivals_total": 464,
+    "static_mean_s": 46.0,
+    "static_median_s": 46.0,
+    "static_max_s": 91.0,
+    "gc_mean_s": 15.0,
+    "gc_median_s": 16.0,
+    "gc_max_s": 16.0,
+    "gc_slower_cases": 56,
+    "gc_slower_max_extra_s": 13.0
+  },
+  {
+    "detection_latency_s": 8.0,
+    "arrivals_on_red": 364,
+    "arrivals_total": 464,
+    "static_mean_s": 46.0,
+    "static_median_s": 46.0,
+    "static_max_s": 91.0,
+    "gc_mean_s": 20.2,
+    "gc_median_s": 22.0,
+    "gc_max_s": 22.0,
+    "gc_slower_cases": 56,
+    "gc_slower_max_extra_s": 13.0
+  }
+]

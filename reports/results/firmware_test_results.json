@@ -1,0 +1,14 @@
+{
+  "spec_example": {"emergency_received_ms": 68000, "yellow_start_ms": 68000, "all_red_start_ms": 80000, "emergency_green_start_ms": 82000, "clear_received_ms": 143000, "normal_restored_ms": 149000, "restored_direction": "SOUTH", "restored_remaining_ms": 15000},
+  "already_green": {"yellow_used": false, "restored_remaining_ms": 20000},
+  "each_direction": [
+    {"direction": "NORTH", "green_was": "NORTH", "detection_to_green_ms": 0},
+    {"direction": "SOUTH", "green_was": "NORTH", "detection_to_green_ms": 14000},
+    {"direction": "EAST", "green_was": "NORTH", "detection_to_green_ms": 14000},
+    {"direction": "WEST", "green_was": "NORTH", "detection_to_green_ms": 14000}
+  ],
+  "fifo": {"order": ["NORTH", "WEST"], "west_green_after_north_clear_ms": 16000},
+  "malformed": {"tested": 18, "rejected_safely": 18},
+  "failsafe_ms": 180000
+, "checks_passed": 68, "checks_failed": 0
+}

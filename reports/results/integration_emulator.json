@@ -1,0 +1,59 @@
+{
+  "exit_code": 0,
+  "wall_seconds": 46.9,
+  "streams": {
+    "NORTH": "input/south.mp4",
+    "SOUTH": "input/west.mp4",
+    "EAST": "input/test_scenarios/ambulance_long_then_clear.mp4",
+    "WEST": "input/east.mp4"
+  },
+  "ambulance_placed_in": "EAST",
+  "log_file": "output/logs/run_20260925_214942.log",
+  "events": [
+    {
+      "direction": "EAST",
+      "confidence": 0.901,
+      "track_id": 35,
+      "confirmed_at": 10.74,
+      "command_sent_at": 10.74,
+      "esp32_ack_at": 11.485,
+      "green_started_at": 25.398,
+      "absence_started_at": 25.398,
+      "cleared_at": 28.401,
+      "clear_reason": "CLEARED"
+    }
+  ],
+  "timeline": [
+    "[   3.68] [SERIAL] connected to ESP32 on /dev/pts/0 @ 115200",
+    "[  10.02] [CONFIRMATION] EAST = 1/3",
+    "[  12.21] [CONFIRMATION] EAST = 1/3",
+    "[  12.97] [CONFIRMATION] EAST = 2/3",
+    "[  15.16] [CONFIRMATION] EAST = 3/3",
+    "[  15.16] [EMERGENCY CONFIRMED] direction=EAST confidence=0.90 class=car t=10.74s",
+    "[  15.16] [SERIAL] -> EMERGENCY|AMBULANCE|EAST|0.90",
+    "[  15.89] [ESP32] ACK|EMERGENCY|EAST",
+    "[  15.89] [ESP32] EVT|EMERGENCY_YELLOW|NORTH|15166",
+    "[  16.61] [CONFIRMATION] EAST = 1/3",
+    "[  17.34] [CONFIRMATION] EAST = 2/3",
+    "[  22.04] [CONFIRMATION] EAST = 1/3",
+    "[  22.23] [CONFIRMATION] EAST = 2/3",
+    "[  23.05] [CONFIRMATION] EAST = 1/3",
+    "[  23.26] [CONFIRMATION] EAST = 2/3",
+    "[  23.46] [CONFIRMATION] EAST = 3/3",
+    "[  25.37] [CONFIRMATION] EAST = 1/3",
+    "[  25.57] [CONFIRMATION] EAST = 2/3",
+    "[  25.77] [CONFIRMATION] EAST = 3/3",
+    "[  27.17] [ESP32] EVT|EMERGENCY_ALL_RED|EAST|27166",
+    "[  29.18] [ESP32] EVT|EMERGENCY_GREEN|EAST|29166",
+    "[  29.18] [EMERGENCY] EAST GREEN started (ESP32) - clearance monitoring on",
+    "[  29.18] [CLEARANCE] EAST ambulance not seen - waiting 3s",
+    "[  29.18] [SERIAL] -> CLEARING|AMBULANCE|EAST",
+    "[  29.38] [ESP32] EVT|EMERGENCY_CLEARANCE|EAST|29185",
+    "[  32.21] [EMERGENCY COMPLETE] EAST reason=CLEARED emergency_green=3.0s",
+    "[  32.21] [SERIAL] -> CLEAR|AMBULANCE|EAST",
+    "[  32.40] [ESP32] ACK|CLEAR|EAST",
+    "[  32.40] [ESP32] EVT|EMERGENCY_COMPLETE|EAST|32208",
+    "[  34.37] [ESP32] EVT|RETURN_TO_NORMAL|EAST|34211",
+    "[  38.38] [ESP32] EVT|NORMAL|NORTH|38214"
+  ]
+}
