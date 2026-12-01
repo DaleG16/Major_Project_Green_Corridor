@@ -36,36 +36,54 @@ GreenCorridor watches the **four approaches of a junction** (NORTH, SOUTH, EAST,
 
 ---
 
-## 1. Project structure (active code only)
+## 1. Project structure
 
 ```
 GreenCorridor/
-├── main.py                        ← THE entry point
-├── config/config.py               ← every threshold / timing / path
+├── main.py                              ← THE entry point
+├── yolov8n.pt                           ← stock COCO YOLOv8n (fallback / training base)
+├── requirements.txt                     ← Python dependencies
+├── AUDIT.md                             ← Phase-1 audit of the original codebase
+├── config/
+│   ├── __init__.py                      ← safe fallback defaults for newer settings
+│   └── config.py                        ← every threshold / timing / path
+├── models/
+│   └── emergency_yolov8n.pt             ← fine-tuned 6-class YOLOv8n (default)
 ├── detection/
-│   ├── sources.py                 video file / webcam / RTSP → frames
-│   ├── detector.py                YOLOv8n (car/bus/truck), batch of 4 frames
-│   ├── light_analysis.py          beacon (red/blue lamp) evidence per vehicle
-│   ├── tracking.py                IoU tracker, one per stream
-│   ├── audio_siren.py             YAMNet siren score, one timeline per stream
-│   ├── fusion.py                  → emergency confidence 0..1
-│   ├── confirmation.py            3 consecutive frames, per stream
-│   └── stream_monitor.py          runs the above for all 4 streams
+│   ├── sources.py                       video file / webcam / RTSP → frames
+│   ├── detector.py                      YOLOv8n (car/bus/truck/ambulance/fire_truck/police), batch of 4
+│   ├── light_analysis.py                beacon (red/blue lamp) evidence per vehicle
+│   ├── tracking.py                      IoU tracker, one per stream
+│   ├── audio_siren.py                   YAMNet siren score, one timeline per stream
+│   ├── fusion.py                        → emergency confidence 0..1
+│   ├── confirmation.py                  3 consecutive frames, per stream
+│   └── stream_monitor.py                runs the above for all 4 streams
 ├── controller/
-│   ├── emergency.py               latch, FIFO queue, clearance → commands
-│   ├── serial_controller.py       pyserial link, auto-reconnect, dry-run
-│   └── protocol.py                serial message format
-├── esp32/greencorridor_esp32/
-│   ├── greencorridor_esp32.ino    Arduino IDE sketch (GPIO, OLED, serial)
-│   ├── traffic_logic.h            traffic state machine (pure C++, tested on PC)
-│   └── config_esp32.h             GPIO map + timings
-├── visualization/overlay.py       2×2 debug window
-├── dashboard/dashboard.py         optional Streamlit upload page → launches main.py
-├── tools/                         evaluation + test scripts (see §13)
-├── tests/                         pytest + firmware host tests
-├── reports/PERFORMANCE_REPORT.md  measured results
-├── input/                         test videos
-└── archive/                       old SUMO + old pipeline (not used)
+│   ├── emergency.py                     latch, FIFO queue, clearance → commands
+│   ├── serial_controller.py             pyserial link, auto-reconnect, dry-run
+│   ├── protocol.py                      serial message format
+│   └── live_status.py                   atomic JSON status writer for the dashboard
+├── esp32/
+│   ├── greencorridor_esp32/
+│   │   ├── greencorridor_esp32.ino      Arduino IDE sketch (GPIO, OLED, serial)
+│   │   ├── traffic_logic.h              traffic state machine (pure C++, tested on PC)
+│   │   └── config_esp32.h               GPIO map + timings
+│   └── led_pin_test/
+│       └── led_pin_test.ino             12-LED wiring verification sketch
+├── visualization/overlay.py             2×2 debug window
+├── dashboard/dashboard.py               optional Streamlit UI → launches main.py
+├── utils/file_manager.py                temp-file helper for dashboard uploads
+├── tools/                               evaluation, training, & benchmark scripts (see §13)
+├── tests/                               pytest + C++ firmware host tests & emulator
+├── reports/
+│   ├── PERFORMANCE_REPORT.md            measured software & emulator results
+│   ├── emergency_yolov8n_metrics.json   fine-tuned model val/test metrics
+│   ├── GreenCorridor_Presentation_Viva_Guide.pdf
+│   ├── figures/                         detection snapshots & waiting-time charts
+│   └── results/                         JSON outputs from tools/ & tests/
+├── input/                               default 4-approach test videos
+├── test_case_1/ & test_case_2/          additional 4-approach scenario video sets
+└── archive/                             old SUMO + old pipeline (gitignored, not used)
 ```
 
 ## 2. Software and hardware stack
@@ -74,19 +92,21 @@ GreenCorridor/
 
 **Hardware:** 1 × ESP32 DevKit V1 (ESP32-WROOM-32), 4 × 3-colour traffic-light modules (pins R, Y, G, GND), 1 × 0.96" 128×64 I²C SSD1306 OLED, 12 × 220 Ω resistors (3 spare), an 830-point breadboard, jumper wires and a USB cable.
 
-## 3. YOLO model: what it can and cannot do
+## 3. YOLO model: fine-tuned emergency detector (with COCO fallback)
 
-- File: `yolov8n.pt`. This is the stock Ultralytics **YOLOv8-nano trained on COCO** (`coco.yaml`, **80 classes**).
-- **It has no "ambulance" class.** The vehicle classes used are `2 car`, `5 bus` and `7 truck`.
-- On the project videos, YOLO labels the ambulance as **truck, bus or car**, and often with low confidence. Measured examples: truck 0.49, car 0.40, truck 0.27.
-- Because of this, a raw YOLO threshold of 0.70 would miss the ambulance in most frames. **The 0.70 threshold is applied to the combined emergency confidence** described in §4.
-- The detector checks the class names when it starts. If a different model with other class IDs is loaded, it stops with a clear error.
+- **Default model:** `models/emergency_yolov8n.pt` — **YOLOv8-nano fine-tuned** for 60 epochs (on an NVIDIA GeForce RTX 3060 Laptop GPU, 178.1 min) via `tools/train_ambulance.py` on the Roboflow *"Indian emergency vehicles"* dataset (converted from OBB to axis-aligned boxes with `tools/prepare_ambulance_dataset.py`).
+- **6 classes:** `car`, `bus`, `truck`, `ambulance`, `fire_truck`, `police` (emergency classes: `ambulance`, `fire_truck`, `police`).
+- **Measured test-set performance** (`reports/emergency_yolov8n_metrics.json`):
+  - **Overall (all 6 classes):** Precision **0.808**, Recall **0.717**, mAP@50 **0.790**, mAP@50-95 **0.511**
+  - **`ambulance` class:** Precision **0.912**, Recall **0.858**, mAP@50 **0.938**, mAP@50-95 **0.671**
+- **Fallback model:** `yolov8n.pt` (stock COCO, 80 classes, no `ambulance` class — ambulances are detected as `car`, `bus`, or `truck`). Used automatically if `models/emergency_yolov8n.pt` is missing.
+- **Why fusion is still used:** Even with the fine-tuned `ambulance` class, the final **0.70** threshold is applied to the **combined emergency confidence** (§4) rather than raw YOLO confidence, and beacon-light evidence is still required so a misclassified ordinary van cannot trigger an emergency alone.
 
 ## 4. Detection pipeline and refinement
 
 This is done **per stream, per analysed frame**:
 
-1. **YOLO**, run on all 4 frames in one batch. Settings: `conf ≥ 0.25` (candidate gate only), classes car/bus/truck only, **class-agnostic NMS**, then a duplicate-box merge (IoU ≥ 0.70). Boxes smaller than 0.4 % of the frame are dropped, because beacon colours can't be resolved on them.
+1. **YOLO**, run on all 4 frames in one batch. Settings: `conf ≥ 0.25` (candidate gate only), classes `car`, `bus`, `truck`, `ambulance`, `fire_truck`, `police`, **per-class NMS** (`YOLO_AGNOSTIC_NMS = False`) followed by cross-class overlapping box merge (`YOLO_NMS_IOU = 0.50`, `DUPLICATE_BOX_IOU = 0.70`) so an `ambulance` box is not suppressed by a `car`/`truck` box of the same vehicle. Boxes smaller than 0.4 % of the frame are dropped, because beacon colours can't be resolved on them. For tracks matching an emergency class (`ambulance`, `fire_truck`, `police`), the vehicle score is boosted (`0.50 + 0.50 × class_score`, flicker-tolerant across recent frames).
 2. **Beacon-light analysis** (`light_analysis.py`) on each vehicle box. The rule is never "red/blue anywhere":
    - Only the **beacon band** (upper 35 % of the box) is searched, **extended 30 % above the box**. Measured: YOLO boxes often stop just below the roof light bar.
    - Pixels shared with **any other vehicle box are ignored**. This fixes a measured false positive in `east.mp4`, where a red car behind a silver car leaked into the silver car's box.
@@ -304,7 +324,7 @@ See **[reports/PERFORMANCE_REPORT.md](reports/PERFORMANCE_REPORT.md)**. It conta
 
 ## 15. Limitations (honest)
 
-- **No ambulance class:** recognition depends on beacon lights plus siren on top of generic COCO vehicle boxes. An ambulance **without lit beacons** is not recognised. With vision-only (no audio), red-only lamps are not enough by design.
+- **Beacon requirement:** although `models/emergency_yolov8n.pt` detects `ambulance`, `fire_truck`, and `police` directly, recognition still requires lit beacon lights (`MIN_LIGHT_SCORE_REQUIRED`) by design so an ordinary white van cannot trigger a false emergency. An ambulance **without lit beacons** is not recognised. With vision-only (no audio), red-only lamps are not enough by design.
 - **Small test set:** the detection thresholds were tuned and evaluated on the **same 5 videos** (2 with an ambulance). There is no held-out set, so the results show the method works on these clips. They are **not** an accuracy figure for real traffic. There is **no claim of 100 % accuracy**.
 - **YAMNet was not run in the development sandbox** (TF-Hub download blocked there). The audio code path is implemented and unit-tested for its logic, but the **siren scores must be measured on your laptop** by re-running `tools/evaluate_detection.py` and `tools/scenario_tests.py` with audio enabled.
 - **Clearance** means "left the approach camera and siren gone for 3 s". It is not stop-line tracking.
@@ -315,7 +335,7 @@ See **[reports/PERFORMANCE_REPORT.md](reports/PERFORMANCE_REPORT.md)**. It conta
 
 ## 16. Future work
 
-- Train or fine-tune a detector with a real **ambulance class** (for example on an Indian ambulance dataset) and keep the lights+siren fusion as confirmation.
+- Expand training/evaluation with additional night, rain, and regional emergency-vehicle datasets (beyond the 60-epoch `emergency_yolov8n.pt` model).
 - Stop-line / exit-zone clearance with a camera that sees the junction box.
 - Streaming microphone input per approach for live deployments (`StreamAudio` already works causally).
 - Held-out test videos with frame-level labels for precision/recall per frame.
